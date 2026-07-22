@@ -1,0 +1,245 @@
+{
+    "info": {
+      "_postman_id": "9ac20aa9-6597-47a7-9026-c949c685f7f3",
+      "name": "LOGFROTA",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "_exporter_id": "1398667",
+      "_collection_link": "https://go.postman.co/collection/1398667-9ac20aa9-6597-47a7-9026-c949c685f7f3?source=collection_link"
+    },
+    "item": [
+      {
+        "name": "Lista de motoristas",
+        "request": {
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "key": "token",
+                "value": "0c5d6f29afbad57d4550bd33f0813626",
+                "type": "string"
+              }
+            ]
+          },
+          "method": "GET",
+          "header": [],
+          "url": {
+            "raw": "http://191.252.202.146:8093/motoristas",
+            "protocol": "http",
+            "host": [
+              "191",
+              "252",
+              "202",
+              "146"
+            ],
+            "port": "8093",
+            "path": [
+              "motoristas"
+            ]
+          }
+        },
+        "response": []
+      },
+      {
+        "name": "Buscar motorista por ID ou CPF",
+        "request": {
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "key": "token",
+                "value": "0c5d6f29afbad57d4550bd33f0813626",
+                "type": "string"
+              }
+            ]
+          },
+          "method": "GET",
+          "header": [],
+          "url": {
+            "raw": "http://191.252.202.146:8093/motoristas/buscarmotorista?cpf=29396593893",
+            "protocol": "http",
+            "host": [
+              "191",
+              "252",
+              "202",
+              "146"
+            ],
+            "port": "8093",
+            "path": [
+              "motoristas",
+              "buscarmotorista"
+            ],
+            "query": [
+              {
+                "key": "cpf",
+                "value": "29396593893"
+              },
+              {
+                "key": "id",
+                "value": "7",
+                "disabled": true
+              }
+            ]
+          }
+        },
+        "response": []
+      },
+      {
+        "name": "Lista de veiculos",
+        "request": {
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "key": "token",
+                "value": "0c5d6f29afbad57d4550bd33f0813626",
+                "type": "string"
+              }
+            ]
+          },
+          "method": "GET",
+          "header": [],
+          "url": {
+            "raw": "http://191.252.202.146:8093/veiculos",
+            "protocol": "http",
+            "host": [
+              "191",
+              "252",
+              "202",
+              "146"
+            ],
+            "port": "8093",
+            "path": [
+              "veiculos"
+            ]
+          }
+        },
+        "response": []
+      },
+      {
+        "name": "Buscar veiculos por Placa ou Id",
+        "request": {
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "key": "token",
+                "value": "0c5d6f29afbad57d4550bd33f0813626",
+                "type": "string"
+              }
+            ]
+          },
+          "method": "GET",
+          "header": [],
+          "url": {
+            "raw": "http://191.252.202.146:8093/veiculos/buscarveiculo?identificacaofrota=VTR 02&placa=GIW0059",
+            "protocol": "http",
+            "host": [
+              "191",
+              "252",
+              "202",
+              "146"
+            ],
+            "port": "8093",
+            "path": [
+              "veiculos",
+              "buscarveiculo"
+            ],
+            "query": [
+              {
+                "key": "identificacaofrota",
+                "value": "VTR 02"
+              },
+              {
+                "key": "placa",
+                "value": "GIW0059",
+                "type": "text"
+              }
+            ]
+          }
+        },
+        "response": []
+      },
+      {
+        "name": "Associar motorista veiculo",
+        "request": {
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "key": "token",
+                "value": "0c5d6f29afbad57d4550bd33f0813626",
+                "type": "string"
+              }
+            ]
+          },
+          "method": "POST",
+          "header": [],
+          "body": {
+            "mode": "raw",
+            "raw": "{\r\n    \"idmotorista\" : 7,\r\n    \"idvtr\" : 2,\r\n    \"inicio_turno\" : \"2025-09-16 16:48:05\",\r\n    \"codigo_comando\" : 10,\r\n    \"id_devmobile\" : 15,\r\n    \"OdometroInicioTurno\" : 0\r\n}\r\n",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          },
+          "url": {
+            "raw": "http://191.252.202.146:8093/loginmotorista",
+            "protocol": "http",
+            "host": [
+              "191",
+              "252",
+              "202",
+              "146"
+            ],
+            "port": "8093",
+            "path": [
+              "loginmotorista"
+            ]
+          }
+        },
+        "response": []
+      },
+      {
+        "name": "Desassociar motorista veiculo",
+        "request": {
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "key": "token",
+                "value": "0c5d6f29afbad57d4550bd33f0813626",
+                "type": "string"
+              }
+            ]
+          },
+          "method": "POST",
+          "header": [],
+          "body": {
+            "mode": "raw",
+            "raw": "{\r\n    \"id_turno\" : 1024,\r\n    \"id_devmobile\" : 15,\r\n    \"OdometroFinalTurno\" : 1\r\n}\r\n",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          },
+          "url": {
+            "raw": "http://191.252.202.146:8093/logoffmotorista",
+            "protocol": "http",
+            "host": [
+              "191",
+              "252",
+              "202",
+              "146"
+            ],
+            "port": "8093",
+            "path": [
+              "logoffmotorista"
+            ]
+          }
+        },
+        "response": []
+      }
+    ]
+  }
